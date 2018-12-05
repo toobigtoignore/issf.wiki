@@ -8,7 +8,9 @@
 ## Docker:
 
 ### Install Docker:
-Install docker using the [official docs.](https://docs.docker.com/compose/install/)
+
+Install docker using the [official docs](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-docker-ce)
+as well as docker-compose using the [official docs.](https://docs.docker.com/compose/install/)
 
 ### Additional Docker Configuration:
 
