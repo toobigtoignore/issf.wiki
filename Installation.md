@@ -38,4 +38,4 @@ Do this by running `./first_run.sh` followed by `docker-compose up`
 ### Docker freezes when pulling an image
 - Try restarting your machine / VM and docker
 - Uninstall and reinstall docker
-- If in a VM, try changing your network adapter from NAT to Bridged Adapater
+- **If in a VM, try changing your network adapter from NAT to Bridged Adapter**
