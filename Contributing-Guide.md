@@ -4,6 +4,8 @@ All Python code should be written to adhere to the PEP8 guidelines, with a line 
 
 **The use of a linter is required before sending pull requests!**
 
+## Pull Request Etiquette 
+The creator of a PR should be in charge of merging it, such that their branch/changes are not deleted by another dev.
 
 ## Using Git & GitHub
 In order to contribute as developer, you must learn the basics of git and GitHub, a place to collaborate on projects using git. Git must be installed on your operating system.
