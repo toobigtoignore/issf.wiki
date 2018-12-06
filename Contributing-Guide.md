@@ -1,7 +1,5 @@
 ## Coding Style
 
-All Python code should be written to adhere to the PEP8 guidelines, with a line length of 99 characters. 
-
 **The use of a linter is required before sending pull requests!**
 
 ## Pull Request Etiquette 
