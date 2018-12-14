@@ -2,6 +2,16 @@ SMTPAuthenticationError at /accounts/signup/
 (535, b'5.7.8 Username and Password not accepted. Learn more at\n5.7.8  https://support.google.com/mail/?p=BadCredentials m10sm2029656qtg.39 - gsmtp')
 
 This means you have the incorrect credentials to send things like the account verification 
+## Docker Errors
+
+
+### Cannot connect to the Docker daemon
+
+`ERROR: Couldn't connect to Docker daemon at http+docker://localunixsocket - is it running?`
+
+`If it's at a non-standard location, specify the URL with the DOCKER_HOST environment variable.`
+
+Try running again with sudo, or ensuring that you have docker setup as a systemd service.
 
 ## Postgres Errors
 
