@@ -40,7 +40,7 @@ If you *do* want to use the current ISSF image on Docker Hub, simply comment the
 Add your changes to the container. In the case of updating libraries or packages, this will happen in the `Dockerfile` or `requirements.txt`. Then, ensure you've built the container after making those changes:
 
 ```bash
-docker build -t tbti/issf -f Dockerfile.issf .
+docker build -t tbti/issf -f Dockerfile .
 ```
 
 This will build the container into an image, based on the Dockerfile in the `.` directory, which is where we are currently. It will be built with the changes you have made in the `Dockerfile` or `requirements.txt` file.
