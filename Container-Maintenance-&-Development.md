@@ -40,7 +40,7 @@ If you *do* want to use the current ISSF image on Docker Hub, simply comment the
 Add your changes to the container. In the case of updating libraries or packages, this will happen in the `Dockerfile` or `requirements.txt`. Then, ensure you've built the container after making those changes:
 
 ```bash
-docker build -t tbti/issf -f Dockerfile .
+docker build -t tbti/web -f Dockerfile .
 ```
 
 This will build the container into an image, based on the Dockerfile in the `.` directory, which is where we are currently. It will be built with the changes you have made in the `Dockerfile` or `requirements.txt` file.
@@ -56,7 +56,7 @@ docker run --name="issf" tbti/issf /bin/bash
 Next, we need to commit this build. This is a little reminiscent of git, but not nearly as powerful.
 
 ```bash 
-docker commit -m "Commit message" -a "Firstname Lastname" issf tbti/issf:latest
+docker commit -m "Commit message" -a "Firstname Lastname" issf tbti/web:latest
 ```
 
 ### Pushing your changes:
@@ -66,7 +66,7 @@ Now log into docker and push your commit:
 ```bash
 
 docker login
-docker push tbti/issf
+docker push tbti/web
 ```
 
 ### Workflow tips:
