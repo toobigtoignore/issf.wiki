@@ -48,7 +48,7 @@ This will build the container into an image, based on the Dockerfile in the `.` 
 To prove that everything works, launch the container with:
 
 ```bash
-docker run --name="issf" tbti/issf /bin/bash
+docker run --name="issf" tbti/web /bin/bash
 ```
 
 ### Committing your changes:
