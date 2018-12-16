@@ -56,7 +56,7 @@ docker run --name="issf" tbti/web /bin/bash
 Next, we need to commit this build. This is a little reminiscent of git, but not nearly as powerful.
 
 ```bash 
-docker commit -m "Commit message" -a "Firstname Lastname" issf tbti/web:latest
+docker commit -m "Commit message" -a "Firstname Lastname" web tbti/web:latest
 ```
 
 ### Pushing your changes:
