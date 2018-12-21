@@ -1,1 +1,1 @@
-Welcome to the issf wiki!
+Welcome to the ISSF wiki!
