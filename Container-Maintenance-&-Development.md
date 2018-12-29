@@ -11,7 +11,7 @@ This sections covers the development of the scaffolding that holds up the ISSF, 
 
 Software running on Docker can exist as an **image**, almost akin to a binary file, and a **container**, akin to source code. With Docker, an **image** is not modified directly, changes are made to a **container** which is then built into an  **image**.
 
-Often times there will come a need to update a library running on the container. This can be done in an **impermanent** fashion by simply running the `docker_shell.sh` script, running the command in bash and being on your way. But your changes will *not be saved* and the state of the container will be reset when it is shutdown.
+Often times there will come a need to update a library running on the container. This can be done in an **impermanent** fashion by simply running the `issf_shell.sh` script, running the command in bash and being on your way. But your changes will *not be saved* and the state of the container will be reset when it is shutdown.
 
 In order to make **permanent** changes to the state of the container, we must **build it into an image.**
 
@@ -29,7 +29,7 @@ In the [docker-compose.yml](https://raw.githubusercontent.com/toobigtoignore/iss
 
 ```
 
-This tells docker to pull the ISSF image from the Docker Hub, but rather than building the container into an image on our local machine, and then using that local image in our ``docker-compose`` setup.
+This tells docker to pull the ISSF image from the Docker Hub, rather than building the container into an image on our local machine and then using that local image in our ``docker-compose`` setup.
 
 If you *do* want to build the image locally, simply uncomment the ``build`` line, and comment the ``image`` line and it will build the image locally.
 
@@ -66,6 +66,8 @@ Now log into docker and push your commit:
 docker login
 docker push tbti/web
 ```
+
+**Note:** This requires that your Docker Hub user have permission to push to the tbti/web image. If you do not have this permission, contact another developer to get access granted, or to get them to compile and push the image for you.
 
 ### Workflow tips
 
