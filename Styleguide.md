@@ -1,5 +1,3 @@
-# ISSF Styleguide
-
 These styles may not be found in many places throughout the project, but should be something that future designs make use of.
 
 ---

@@ -2,12 +2,12 @@ This sections covers the development of the scaffolding that holds up the ISSF, 
 
 ## Advantages of Containerization
 
-- Helpful if we need to migrate server infrastructure 
-- Makes development really easy. It runs identically on any major OS. 
+- Helpful if we need to migrate server infrastructure
+- Makes development really easy. It runs identically on any major OS.
 - Easy to spin up, break, trash, etc. Just delete and start anew if you break it.
 - Extra security options by compartmentalizing the main software from the database and the host OS.
 
-## Docker Philosophy:
+## Docker Philosophy
 
 Software running on Docker can exist as an **image**, almost akin to a binary file, and a **container**, akin to source code. With Docker, an **image** is not modified directly, changes are made to a **container** which is then built into an  **image**.
 
@@ -21,21 +21,19 @@ In order to make **permanent** changes to the state of the container, we must **
 
 In the [docker-compose.yml](https://raw.githubusercontent.com/toobigtoignore/issf/master/docker-compose.yml) file, you will notice the lines
 
-
 ```yaml
 
- web: 
-    #image: tbti/web:latest 
-    build: "."
- 
+ web:
+    image: tbti/web:latest
+    #build: "."
+
 ```
 
-This tells docker *not* to pull the ISSF image from the Docker Hub, but rather to build the container into an image on our local machine, and then use that local image in our ``docker-compose`` setup.
+This tells docker to pull the ISSF image from the Docker Hub, but rather than building the container into an image on our local machine, and then using that local image in our ``docker-compose`` setup.
 
-If you *do* want to use the current ISSF image on Docker Hub, simply comment the ``build`` line, and uncomment the ``image`` line and it will pull the hosted image for use.
+If you *do* want to build the image locally, simply uncomment the ``build`` line, and comment the ``image`` line and it will build the image locally.
 
-
-### Building and running your modified container:
+### Building and running your modified container
 
 Add your changes to the container. In the case of updating libraries or packages, this will happen in the `Dockerfile` or `requirements.txt`. Then, ensure you've built the container after making those changes:
 
@@ -51,17 +49,17 @@ To prove that everything works, launch the container with:
 docker run --name="web" tbti/web /bin/sh
 ```
 
-### Committing your changes:
+### Committing your changes
 
 Next, we need to commit this build. This is a little reminiscent of git, but not nearly as powerful.
 
-```bash 
+```bash
 docker commit -m "Commit message" -a "Firstname Lastname" web tbti/web:latest
 ```
 
-### Pushing your changes:
+### Pushing your changes
 
-Now log into docker and push your commit: 
+Now log into docker and push your commit:
 
 ```bash
 
@@ -69,10 +67,10 @@ docker login
 docker push tbti/web
 ```
 
-### Workflow tips:
-Many of the changes you make to the container will involve, at the very least, you restarting the container. But sometimes you need to actually destroy the container and start again. This is why ```dockernuke.sh``` in the scripts directory exists. Be careful as it will erase all docker containers and images, giving you a superficial fresh install of docker.
+### Workflow tips
 
+Many of the changes you make to the container will involve, at the very least, you restarting the container. But sometimes you need to actually destroy the container and start again. This is why ```docker_nuke.sh``` in the scripts directory exists. Be careful as it will erase all docker containers and images, giving you a superficial fresh install of docker.
 
 ## Building the other containers
-The other containers are maintained by other people, and we use their prebuilt images to avoid the complexity of maintaining forks of other containers. In other words, if you find yourself needing to build one of those containers, re-evaluate your strategy.
 
+The other containers are maintained by other people, and we use their prebuilt images to avoid the complexity of maintaining forks of other containers. In other words, if you find yourself needing to build one of those containers, re-evaluate your strategy.
