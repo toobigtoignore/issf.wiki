@@ -33,7 +33,7 @@ Also consider installing the [command completion](https://docs.docker.com/compos
 ## Running the code
 
 1. Copy the sample environment variable file by running `cp issf_prod/.env.dist issf_prod/.env`
-2. Download and run the containers by running `docker-compose up`
+2. Download and run the containers by running `docker-compose up -d`
 3. Run `./scripts/postgres_setup.sh` to populate the database with sample data
 
 ## Troubleshooting
