@@ -36,6 +36,12 @@ Also consider installing the [command completion](https://docs.docker.com/compos
 2. Download and run the containers by running `docker-compose up -d`
 3. Run `./scripts/postgres_setup.sh` to populate the database with sample data
 
+## Using the auto-collectstatic script
+
+If you are doing a lot of frontend development, you may want to use the `web_collectstatic.sh` script from the scripts folder so you don't have to run `python manage.py collectstatic` every time you make a change. Using this script is incredibly simple. All you need to do is first ensure inotifywait is installed. The method of installing this will vary based on what operating system you are running and what package manager you have, but to install it on a debian-based linux distribution you can just run `sudo apt-get install inotify-tools`
+
+Then, you can just run `./scripts/web_collectstatic.sh`, and you should see console output from the static assets being auto-collected every time you make a change to a file under `static_root`
+
 ## Troubleshooting
 
 ### Docker freezes when pulling an image
