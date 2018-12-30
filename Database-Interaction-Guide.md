@@ -24,3 +24,17 @@ Next, click `Add New Server`. Set the name to whatver you want, and then go to t
 Now, expand servers in the sidebar, and you should see the server you just added. You can now expand that and interact with the database server in whatever way you need.
 
 To run a database query, you can right click on a database on the server and select `Query Tool`. This will allow you to do database queries and view the results in a nicely formatted table.
+
+### Give a test user admin/staff permissions
+
+By default, the testing user (`catfish`), already has staff and superuser permissions. However, if you want to grant it to another user, you can use the command below
+
+```sql
+UPDATE user_profile SET is_superuser = true, is_staff = true WHERE username = '<usernameofuser>';
+```
+
+Alternatively, to revoke admin and staff permissions, you can run the command
+
+```sql
+UPDATE user_profile SET is_superuser = false, is_staff = false WHERE username = '<usernameofuser>';
+```

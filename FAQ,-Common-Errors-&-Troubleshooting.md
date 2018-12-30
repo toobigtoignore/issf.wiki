@@ -21,17 +21,3 @@ This type of error means usually occurs when running the `./scripts/postgres_set
 
 **Solution:**
 Wait a few seconds and try again.
-
-### Give a test user admin/staff permissions
-
-By default, the testing user (`catfish`), already has staff and superuser permissions. However, if you want to grant it to another user, you can use the command below
-
-```sql
-UPDATE user_profile SET is_superuser = true, is_staff = true WHERE id = idofuser;
-```
-
-Alternatively, to revoke admin and staff permissions, you can run the command
-
-```sql
-UPDATE user_profile SET is_superuser = false, is_staff = false WHERE id = idofuser;
-```
