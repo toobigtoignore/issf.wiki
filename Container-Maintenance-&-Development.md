@@ -54,7 +54,7 @@ docker run --name="web" tbti/web /bin/sh
 Next, we need to commit this build. This is a little reminiscent of git, but not nearly as powerful.
 
 ```bash
-docker commit -m "Commit message" -a "Firstname Lastname" web tbti/web:latest
+docker commit web tbti/web:latest
 ```
 
 ### Pushing your changes
