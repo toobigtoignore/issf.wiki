@@ -26,3 +26,8 @@ Wait a few seconds and try again.
 
 **Solution:**
 `./scripts/docker_nuke.sh`
+
+## Django Errors
+
+### TemplateDoesNotExist at /frontend/index.html
+In the past, this has usually indicated an issue with the database. Admittedly the error is not very forthcoming about its true origin. If you re-run `./scripts/postgres_setup.sh` however, it will fix the issue.
