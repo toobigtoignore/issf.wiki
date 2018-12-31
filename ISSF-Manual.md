@@ -57,6 +57,33 @@ Here are the purposes of the main folders and files:
   * `pdf/`: This folder contains PDF forms for submitting a new profile
   * `reports/`: This folder contains CSS and JavaScript code for reports
 
+## Adding new layers
+
+Adding new layers is possibly the furthest thing possible to a simple process. To add a new layer, you need to do the following:
+
+1. Create a model in `apps/issf_base/models.py` corresponding to the records of that label
+    * You can refer to any of the existing models in `apps/issf_base/models.py` that start with *SSF* as an example
+2. Create a corresponsding table for this model in the database
+    * Django can handle this for you automatically, by using Django migrations
+3. Create a function in the database to generate a core_record_summary for this record type
+    * You can use the code for `profile_summary_update` in the database as a reference
+4. Add that new function to the `update_tsvector_summary` function in `apps/details/views.py`
+    * You can basically just copy-paste an existing if statement there, but leave out the tsvector since we no longer use it
+5. Create a new template and view in `apps/details` that can handle displaying the records
+    * Once again, you can use any of the existing records as an example
+6. Add a URL for this new view to `apps/details/urls.py`
+7. Update `get_redirectname` from `apps/issf_base/utils.py` to handle resolving this new URL
+8. Create a form in `apps/details/forms.py` for submitting and editing this record type
+    * You can use an existing model type as an example for how to do this
+9. Edit `details/contribute` to feature this form
+    * You can also use an existing form for this as an example
+10. Implement a view to handle the submission of the data
+    * You can also use an existing form for this as an example
+11. Update `frontend_data` from `apps/frontend/views.py` to handle searching based on title properly for your specific model type
+    * How this is done depends on how you structured your model, but for the most part you can copy and paste some of the existing code there
+12. Create some test records of this type
+13. Create a database dump containing this data
+
 ## Miscellaneous details
 
 ### Profile Percentage
