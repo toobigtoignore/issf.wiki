@@ -21,3 +21,8 @@ This type of error means usually occurs when running the `./scripts/postgres_set
 
 **Solution:**
 Wait a few seconds and try again.
+
+### Error: /bin/sh: /data/postgres/dummy_database.pgsql not found
+
+**Solution:**
+`./scripts/docker_nuke.sh`
