@@ -30,6 +30,7 @@ Here are the purposes of the main folders and files:
   * `postgres/`: This folder contains data and scripts that are used in the postgres container
     * `clean_db.sql`: This file is used to remove sensitive data from the database
     * `dummy_database.pgsql`: This file contains a dump of a database which is loaded by `./scripts/postgres_setup.sh` for testing while working on the site locally
+* `docs/`: This folder contains HTML documentation for our backend code
 * `export/`: This folder contains files used when creating zipfile exports of data
   * `README within exported zip files.txt`: This file is copied into exported zipfiles as `README.txt`
 * `issf_prod/`: This folder contains the base files for the issf Django app
@@ -38,6 +39,8 @@ Here are the purposes of the main folders and files:
   * `urls.py`: This file contains the base definition of urls, including the importing of urls from the apps
 * `scripts/`: This folder contains various scripts to assist with development
   * `reports/`: This folder contains various scripts for the generation of reports
+  * `build_docs.sh`: This script uses sphinx to automatically build HTML documentation for our code
+  * `_build_docs.sh`: This is the script that gets ran in the web container to build the sphinx documentation
   * `docker_nuke.sh`: This script nukes all docker images, volumes, and containers
   * `issf_shell.sh`: This script opens a bash shell in the issf web container
   * `postgres_clean_db.sh`: This script cleans the database, removing any sensitive data
@@ -45,6 +48,8 @@ Here are the purposes of the main folders and files:
   * `postgres_shell.sh`: This script opens a bash shell in the database container
   * `restart_web.sh`: This script restarts the issf web container
   * `web_collectstatic.sh`: This script watches for changes in the contents of `static_root/`, and automatically runs `python manage.py collectstatic` in the web container when anything changes
+* `sphinx/`: This folder contains the config and template files for the auto-generated HTML documentation
+  * `conf.py`: This file contains the config settings for sphinx
 * `static_root/`: This folder contains all static assets for the site
   * `css/`: This folder contains the CSS files for the front page
   * `details/`: This folder contains all CSS, images, and JavaScript code for the details and contribution pages
@@ -83,6 +88,21 @@ Adding new layers is possibly the furthest thing possible to a simple process. T
     * How this is done depends on how you structured your model, but for the most part you can copy and paste some of the existing code there
 12. Create some test records of this type
 13. Create a database dump containing this data
+
+## Re-building documentation
+
+To assist developers, we have a system to auto-generate HTML documentation for our backend code using sphinx.
+To do this, sphinx automatically reads and parses the [reStructuredText docstrings](https://thomas-cokelaer.info/tutorials/sphinx/docstring_python.html) and [type hints](https://docs.python.org/3/library/typing.html) in our python code, so ensure when adding new classes or functions you use these things.
+
+### Rebuilding documentation
+
+To rebuild documentation, do the following:
+
+1. Ensure the site is up and running, including having the database loaded via `./scripts/postgres_setup.sh`
+2. Run the script `./scripts/build_docs.sh`
+    * This script will automatically install sphinx and all sphinx plugins we use in the web container, and then build the documentation
+
+The new, updated documentation will now be in `docs/`, which you can commit to git along with your changes.
 
 ## Miscellaneous details
 
