@@ -49,12 +49,28 @@ To prove that everything works, launch the container with:
 docker run --name="web" tbti/web /bin/sh
 ```
 
-### Committing your changes
+### Tagging and Committing your changes
 
-Next, we need to commit this build. This is a little reminiscent of git, but not nearly as powerful.
+We version each image by tagging it with its respective Git commit hash.
+
+Commit the changes made to the `Dockerfile` or `requirements.txt` to GitHub, and then get a short version of the commit hash by running 
 
 ```bash
-docker commit web tbti/web:latest
+git log -1 --pretty=%h
+```
+
+Copy the result (ex. `fdc6388`), we will use it to tag the image. This way, we will always know which version of the image correlates to which git commit.
+
+Now we need to commit the _build_. This is a little reminiscent of git, but not nearly as powerful. This is where we use the git commit hash that we just copied.
+
+```bash
+docker commit web tbti/web:**COMMIT_HASH_GOES_HERE**
+```
+
+In addition to the version tag (git commit hash), we also want this image to be tagged as `latest`.
+
+```bash
+docker tag tbti/web:**COMMIT_HASH_GOES_HERE** tbti/web:latest
 ```
 
 ### Pushing your changes
