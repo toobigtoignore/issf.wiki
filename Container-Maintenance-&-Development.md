@@ -53,13 +53,13 @@ docker run --name="web" tbti/web /bin/sh
 
 We version each image by tagging it with its respective Git commit hash.
 
-Commit the changes made to the `Dockerfile` or `requirements.txt` to GitHub, and then get a short version of the commit hash by running 
+Commit the changes made to the `Dockerfile` or `requirements.txt` to GitHub, and then get the commit hash by running 
 
 ```bash
-git log -1 --pretty=%h
+git log -1 --pretty=%H
 ```
 
-Copy the result (ex. `fdc6388`), we will use it to tag the image. This way, we will always know which version of the image correlates to which git commit.
+Copy the result (ex. `b7c6a7c428026333e15294b018c209c78bf1ad8e`), we will use it to tag the image. This way, we will always know which version of the image correlates to which git commit.
 
 Now we need to commit the _build_. This is a little reminiscent of git, but not nearly as powerful. This is where we use the git commit hash that we just copied.
 
